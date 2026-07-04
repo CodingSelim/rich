@@ -22,7 +22,7 @@ from .padding import Padding, PaddingDimensions
 from .protocol import is_renderable
 from .segment import Segment
 from .style import Style, StyleType
-from .text import Text, TextType
+from .text import Text
 
 if TYPE_CHECKING:
     from .console import (
@@ -155,8 +155,8 @@ class Table(JupyterMixin):
 
     Args:
         *headers (Union[Column, str]): Column headers, either as a string, or :class:`~rich.table.Column` instance.
-        title (Union[str, Text], optional): The title of the table rendered at the top. Defaults to None.
-        caption (Union[str, Text], optional): The table caption rendered below. Defaults to None.
+        title (RenderableType, optional): The title of the table rendered at the top. Defaults to None.
+        caption (RenderableType, optional): The table caption rendered below. Defaults to None.
         width (int, optional): The width in characters of the table, or ``None`` to automatically fit. Defaults to None.
         min_width (Optional[int], optional): The minimum width of the table, or ``None`` for no minimum. Defaults to None.
         box (box.Box, optional): One of the constants in box.py used to draw the edges (see :ref:`appendix_box`), or ``None`` for no box lines. Defaults to box.HEAVY_HEAD.
@@ -188,8 +188,8 @@ class Table(JupyterMixin):
     def __init__(
         self,
         *headers: Union[Column, str],
-        title: Optional[TextType] = None,
-        caption: Optional[TextType] = None,
+        title: Optional["RenderableType"] = None,
+        caption: Optional["RenderableType"] = None,
         width: Optional[int] = None,
         min_width: Optional[int] = None,
         box: Optional[box.Box] = box.HEAVY_HEAD,
@@ -495,7 +495,9 @@ class Table(JupyterMixin):
         )
 
         def render_annotation(
-            text: TextType, style: StyleType, justify: "JustifyMethod" = "center"
+            text: "RenderableType",
+            style: StyleType,
+            justify: "JustifyMethod" = "center",
         ) -> "RenderResult":
             render_text = (
                 console.render_str(text, style=style, highlight=False)

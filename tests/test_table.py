@@ -406,6 +406,23 @@ def test_padding_width():
     assert output == expected
 
 
+def test_renderable_title_and_caption():
+    # a title/caption can be any renderable, e.g. a Rule, which then gets
+    # constrained to the table width
+    from rich.rule import Rule
+
+    table = Table(title=Rule("Title"), caption=Rule("Caption"), width=20)
+    table.add_column("foo")
+    table.add_row("bar")
+
+    console = Console(width=20, file=io.StringIO())
+    console.print(table)
+    output = console.file.getvalue()
+
+    assert "Title" in output
+    assert "Caption" in output
+
+
 if __name__ == "__main__":
     render = render_tables()
     print(render)
